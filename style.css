@@ -1,0 +1,80 @@
+/* 価格.com / 攻略大百科 系の「白背景・青リンク・表中心」の型に寄せた共通スタイル */
+:root{--fg:#222;--mut:#666;--line:#ccc;--link:#0044cc;--price:#cc0000;--ok:#1a7f37;--maybe:#9a6700;--ng:#cf222e;--unk:#57606a}
+*{box-sizing:border-box}
+body{font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:var(--fg);margin:0;line-height:1.7;background:#fff;font-size:14px}
+a{color:var(--link)}
+a:hover{text-decoration:underline}
+
+/* ヘッダー（全ページ統一） */
+.site-header{background:#fff;border-bottom:3px solid var(--link);padding:10px 16px}
+.header-inner{max-width:980px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.site-logo{font-weight:700;font-size:20px;color:var(--link);text-decoration:none}
+.site-nav{display:flex;gap:14px;flex-wrap:wrap}
+.site-nav a{font-size:13px;text-decoration:none}
+.site-search{margin-left:auto;display:flex;gap:4px}
+.site-search input{border:1px solid var(--line);padding:5px 8px;font-size:13px;width:150px}
+.site-search button{background:var(--link);color:#fff;border:0;padding:5px 12px;font-size:13px;cursor:pointer}
+
+main{max-width:980px;margin:0 auto;padding:14px 16px 8px}
+h1{font-size:20px;margin:10px 0 8px;line-height:1.4}
+h2{font-size:16px;border-bottom:2px solid var(--link);padding-bottom:3px;margin:26px 0 10px}
+.small{font-size:12px;color:var(--mut)}
+.en{color:var(--mut);font-size:12px}
+.breadcrumb{font-size:12px;color:var(--mut);margin:2px 0 6px}
+.intro{font-size:14px}
+.disclosure-note{font-size:12px;color:var(--mut);background:#f6f8fa;border:1px solid var(--line);padding:6px 10px}
+.meta-list{font-size:13px;padding-left:20px}
+.price-red{color:var(--price);font-weight:700}
+.event-box{border:2px solid var(--link);background:#f4f8ff;padding:10px 14px;margin:14px 0}
+.event-box p{margin:4px 0}
+.countdown{font-size:16px}
+.countdown span{color:var(--price);font-weight:700}
+.howto{padding-left:22px}
+.howto li{margin-bottom:6px}
+.count-line{font-size:12px;color:var(--mut)}
+
+/* フィルタ / タブ */
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;border:1px solid var(--line);background:#f6f8fa;padding:8px 12px;margin:12px 0;font-size:13px}
+.tab{background:#fff;border:1px solid var(--line);padding:4px 14px;font-size:13px;cursor:pointer;color:var(--fg)}
+.tab.is-active{background:var(--link);color:#fff;border-color:var(--link);font-weight:700}
+.filters select{font-size:13px;padding:3px}
+
+/* カード（一覧） */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px}
+.card{border:1px solid var(--line);padding:10px 12px;background:#fff}
+.card a{font-weight:700;font-size:15px;text-decoration:none}
+
+/* 比較表 */
+.tablewrap{overflow-x:auto}
+table.offer-table{border-collapse:collapse;width:100%;min-width:820px;font-size:13px}
+table.offer-table th,table.offer-table td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+table.offer-table th{background:#eef3fb;white-space:nowrap;font-size:12px}
+td.price{white-space:nowrap;font-weight:700}
+td.price.total{color:var(--price);font-size:15px}
+td .orig{display:block;font-weight:400;font-size:11px;color:var(--mut)}
+table.mini-table{border-collapse:collapse;font-size:13px;margin:8px 0}
+table.mini-table th,table.mini-table td{border:1px solid var(--line);padding:5px 10px;text-align:left}
+table.mini-table th{background:#eef3fb;white-space:nowrap}
+.badge{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.badge-ok{background:#dafbe1;color:var(--ok)}
+.badge-maybe{background:#fff8c5;color:var(--maybe)}
+.badge-ng{background:#ffebe9;color:var(--ng)}
+.badge-unknown{background:#eaeef2;color:var(--unk)}
+tr.stale{opacity:.5}
+tr.soldout{background:#f3f3f3;color:var(--mut)}
+.stale-note{display:none;color:var(--ng);font-weight:700;font-size:11px}
+tr.stale .stale-note{display:inline}
+#stale-banner{display:none;background:#fff8c5;border:1px solid #d4a72c;padding:8px 12px;font-size:13px;margin:12px 0}
+a.buy{font-weight:700;white-space:nowrap}
+.price-note{font-size:12px;color:var(--mut);border:1px solid var(--line);background:#f6f8fa;padding:8px 10px}
+.history-line{font-size:13px}
+.used-box{border:1px solid var(--line);background:#f6f8fa;padding:8px 14px}
+.related{font-size:13px;line-height:2}
+button.csv-btn{background:var(--link);color:#fff;border:0;padding:7px 14px;font-size:13px;cursor:pointer;margin-right:8px}
+
+/* フッター（全ページ統一） */
+.site-footer{border-top:1px solid var(--line);margin-top:30px;background:#f6f8fa}
+.footer-inner{max-width:980px;margin:0 auto;padding:14px 16px 22px;font-size:12px;color:var(--mut)}
+.footer-inner p{margin:5px 0}
+.footer-nav{margin:8px 0}
+.footer-copy{font-size:11px}

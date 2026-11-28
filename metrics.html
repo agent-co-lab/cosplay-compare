@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>計測について（メトリクス）｜コスプレ衣装 価格比較</title>
+<meta name="description" content="コスプレ衣装 価格比較のローカル計測スタブの集計ページ。ページビューと販売元リンクのクリックをブラウザ内でのみ記録します。">
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="site-header">
+<div class="header-inner">
+<a class="site-logo" href="index.html">コスプレ衣装 価格比較</a>
+<nav class="site-nav">
+<a href="index.html#genshin">原神</a>
+<a href="index.html#starrail">崩壊：スターレイル</a>
+<a href="index.html#zzz">ゼンレスゾーンゼロ</a>
+<a href="about.html">このサイトについて</a>
+</nav>
+<form class="site-search" action="index.html" method="get" role="search">
+<input type="search" name="q" placeholder="キャラ名で検索" aria-label="キャラ名で検索">
+<button type="submit">検索</button>
+</form>
+</div>
+</header>
+<main>
+<h1>メトリクス（ローカルMVP用スタブ）</h1>
+<p>このページは <strong>localStorage に記録された、このブラウザ分だけ</strong> の集計です。外部サーバーへの送信は一切ありません。本番運用ではサーバー側計測に置き換える前提のスタブです。</p>
+<h2>サマリ</h2>
+<p id="summary">読み込み中…</p>
+<h2>ページ別ビュー数</h2>
+<div class="tablewrap"><table><thead><tr><th>ページ</th><th>ビュー数</th></tr></thead><tbody id="views"></tbody></table></div>
+<h2>クリック数（衣装 × 販売元）</h2>
+<div class="tablewrap"><table><thead><tr><th>衣装ID</th><th>販売元</th><th>クリック数</th></tr></thead><tbody id="clicks"></tbody></table></div>
+<p><button class="csv-btn" id="csv">CSVエクスポート</button> <button class="csv-btn" id="clear">記録を消去</button></p>
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<p class="footer-disclosure">本サイトはアフィリエイトプログラムによる収益を得る場合があります（現在、掲載リンクは提携前の通常リンクです）。</p>
+<p class="footer-disclaimer">表示価格は最終確認時点の情報です。実際の価格・在庫・納期は販売元ページでご確認ください。海外発送の商品は、関税・輸入消費税が別途かかる場合があります。<br>価格最終確認：2026-11-29 03:50</p>
+<nav class="footer-nav">
+<a href="about.html">運営者情報・このサイトについて</a>｜
+<a href="privacy.html">プライバシーポリシー</a>｜
+<a href="index.html">トップ</a>｜
+<a href="metrics.html">計測について</a>
+</nav>
+<p class="footer-metrics">計測について：このサイトは現在ローカルMVPのため、ページビューとリンククリックをブラウザの localStorage にのみ記録します（外部送信なし）。</p>
+<p class="footer-copy">運営：月節屋 ／ コスプレ衣装 価格比較</p>
+</div>
+</footer>
+<script>
+(function(){
+  var KEY='coscompare_metrics_v1';
+  function load(){ try{ return JSON.parse(localStorage.getItem(KEY))||[]; }catch(e){ return []; } }
+  var ev=load();
+  var views=ev.filter(function(x){return x.type==='view';});
+  var clicks=ev.filter(function(x){return x.type==='click';});
+  document.getElementById('summary').textContent='総ページビュー: '+views.length+' ／ 総クリック: '+clicks.length+' ／ 記録イベント総数: '+ev.length;
+  function agg(rows, keyfn){
+    var m={};
+    rows.forEach(function(x){ var k=keyfn(x); m[k]=(m[k]||0)+1; });
+    return Object.keys(m).sort().map(function(k){ return [k, m[k]]; });
+  }
+  document.getElementById('views').innerHTML = agg(views, function(x){return x.page;}).map(function(p){ return '<tr><td>'+p[0]+'</td><td>'+p[1]+'</td></tr>'; }).join('') || '<tr><td colspan="2">まだ記録がありません</td></tr>';
+  document.getElementById('clicks').innerHTML = agg(clicks, function(x){return x.costume+'||'+x.source;}).map(function(p){ var s=p[0].split('||'); return '<tr><td>'+s[0]+'</td><td>'+s[1]+'</td><td>'+p[1]+'</td></tr>'; }).join('') || '<tr><td colspan="3">まだ記録がありません</td></tr>';
+  document.getElementById('csv').addEventListener('click', function(){
+    var lines=['type,page,costume,source,ts'].concat(ev.map(function(x){
+      return [x.type, x.page, x.costume||'', (x.source||'').replace(/,/g,' '), x.ts].join(',');
+    }));
+    var blob=new Blob([lines.join('\n')], {type:'text/csv'});
+    var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='metrics.csv'; a.click();
+    URL.revokeObjectURL(a.href);
+  });
+  document.getElementById('clear').addEventListener('click', function(){
+    localStorage.removeItem(KEY); location.reload();
+  });
+})();
+</script>
+<script src="metrics.js"></script>
+</body></html>
